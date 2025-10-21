@@ -2,8 +2,6 @@ import useTodo from '@/hooks/useTodo'
 import { Box, Button, Checkbox, CheckboxCard, Flex, For, Grid, GridItem, Input, Stack, Text } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import { FaEdit } from 'react-icons/fa'
-import { GrUpdate } from 'react-icons/gr'
-import { IoClose } from 'react-icons/io5'
 import { MdDelete } from 'react-icons/md'
 
 const TodoList = ({todo}) => {
@@ -35,7 +33,7 @@ const TodoList = ({todo}) => {
         {
 
           todo.isEdit?
-          <Input border={"1px solid green"} w={"500px"} type='text' value={editTodoState} 
+          <Input border={"2px solid green"} fontSize={"17px"} fontWeight={"semibold"} borderRadius={"10px"} w={"600px"} type='text' value={editTodoState} 
           onChange={(e) => seteditTodoState(e.target.value) } />
           :
           <Text  border={"2px solid green"} paddingLeft={"10px"} w={"600px"} paddingTop={"6px"} paddingBottom={"6px"} fontSize={"17px"} fontWeight={"semibold"} borderRadius={"10px"} >
@@ -50,11 +48,7 @@ const TodoList = ({todo}) => {
         {todo.isEdit? 
         <>
         <Button onClick={handleupdate} colorPalette="green" variant="outline">
-        <GrUpdate color='green' />
-      </Button>
-
-             <Button colorPalette="red" variant="outline">
-        <IoClose color='red' />
+        <Text>UPDATE</Text>
       </Button>
         </>
       :
@@ -68,10 +62,6 @@ const TodoList = ({todo}) => {
       </Button>
       </>
       }
-
-
-
-
         </Flex>
       </GridItem>
     </Grid>

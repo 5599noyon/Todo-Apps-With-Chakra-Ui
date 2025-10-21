@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const CreatTodo = () => {
   const {craeteTodo, todo } = useTodo();
+  const [message, setMessage] = useState("");
   const [newTodo, setNewTodo] = useState(
     {
     text: "" ,
@@ -14,9 +15,21 @@ const CreatTodo = () => {
   )
 
   const handleAddTodo = () => {
-    craeteTodo(newTodo);
-    setNewTodo({...newTodo, text: ""});
-  };
+    if (newTodo.text.trim() !== "" && newTodo.text.length > 2) {
+      craeteTodo(newTodo);
+      setNewTodo({...newTodo, text: ""});
+      setMessage("");
+    }
+    else if (newTodo.text.trim() === "") {
+      setMessage("Todo cannot be empty, please enter your todo.");
+    }
+    else if (newTodo.text.length <= 1) {
+      setMessage("Todo must be at least 2 characters long.");
+    }
+    else {
+      setMessage("Todo cannot be empty, please enter your todo.");
+    }
+  }; 
 
   return (
     
@@ -39,10 +52,12 @@ const CreatTodo = () => {
       <Button onClick={handleAddTodo} paddingTop={"23px"} paddingBottom={"23px"} borderRadius={"10px"} bg="#00b4d8" color={"#FFFFFF"} border={"1px solid #00b4d8"} variant="outline" >
         Submit
       </Button>
-      
-    </Group>
+    </Group> 
     </Box>
-    {/* 2 */}
+
+      <Group>
+        {message && <Box textAlign={"center"} paddingRight={"200px"} paddingLeft={"200px"} bg={"blackAlpha.700"} paddingTop={"10px"} paddingBottom={"10px"} color={"red.500"}  fontWeight={"semibold"} fontSize={"18px"}  borderRadius={"10px"} >{message}</Box>}
+      </Group>
 
     </Box>
     
